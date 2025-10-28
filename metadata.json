@@ -1,0 +1,5 @@
+{
+  "name": "Copy of Gemini Contextual Text Editor",
+  "description": "A text editor and document viewer that allows users to select text and get contextual explanations from Gemini. The AI assistant can clarify text based on the document's context or general knowledge.",
+  "requestFramePermissions": []
+}
