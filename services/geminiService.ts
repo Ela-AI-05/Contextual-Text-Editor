@@ -1,4 +1,3 @@
-
 import { GoogleGenAI } from "@google/genai";
 
 if (!process.env.API_KEY) {
@@ -43,6 +42,19 @@ USER'S QUESTION:
 "${question}"
 `;
 
+const formatTextPrompt = (textToFormat: string) => `
+You are an AI text formatting assistant. A user has provided a piece of text and wants it to be improved.
+Your task is to reformat the following text for clarity, fixing grammar, spelling, and improving sentence structure.
+Do not add any new information or change the core meaning.
+Do not add any preamble or explanation like "Here is the formatted text:".
+Return ONLY the formatted text, preserving the original formatting (like markdown for lists or bolding) if present.
+
+TEXT TO FORMAT:
+---
+${textToFormat}
+---
+`;
+
 
 export const explainText = async (documentText: string, selectedText: string, model: string): Promise<string> => {
     try {
@@ -67,5 +79,18 @@ export const sendChatMessage = async (documentText: string, message: string, mod
     } catch (error) {
         console.error("Error sending chat message:", error);
         return "Sorry, I encountered an error while processing your message.";
+    }
+};
+
+export const formatText = async (textToFormat: string, model: string): Promise<string> => {
+    try {
+        const response = await ai.models.generateContent({
+            model: model,
+            contents: formatTextPrompt(textToFormat),
+        });
+        return response.text;
+    } catch (error) {
+        console.error("Error formatting text:", error);
+        return "Sorry, I encountered an error while trying to format the text.";
     }
 };
